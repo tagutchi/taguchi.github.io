@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1分でわかる！集客力診断 | 美容サロンオーナー様向け</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+
+  :root {
+    --primary: #c17e91;
+    --primary-dark: #a3596e;
+    --primary-light: #f0d4dc;
+    --accent: #d4a574;
+    --accent-light: #f5e6d3;
+    --bg: #fdf8f5;
+    --text: #3d2c2c;
+    --text-light: #7a6565;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(163, 89, 110, 0.12);
+    --shadow-lg: 0 8px 40px rgba(163, 89, 110, 0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 40px 20px 32px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px; right: -60px;
+    height: 320px;
+    background: linear-gradient(135deg, var(--primary-light) 0%, #fce4ec 50%, var(--accent-light) 100%);
+    border-radius: 0 0 50% 50%;
+    z-index: -1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero h1 span {
+    font-size: 18px;
+    display: block;
+    margin-top: 4px;
+    background: none;
+    -webkit-text-fill-color: var(--text);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .hero p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-top: 12px;
+    line-height: 1.8;
+  }
+
+  /* ===== Start Button ===== */
+  .start-section { text-align: center; margin: 24px 0 20px; }
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(163, 89, 110, 0.35);
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+  .btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(163, 89, 110, 0.45);
+  }
+  .btn-start::after { content: '▶'; font-size: 12px; }
+
+  /* ===== Progress ===== */
+  .progress-wrap {
+    margin-bottom: 28px;
+    display: none;
+  }
+  .progress-wrap.active { display: block; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ===== Question Card ===== */
+  .question-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+  .question-card.active { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-bottom: 14px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .option-btn:hover {
+    border-color: var(--primary-light);
+    background: var(--white);
+    transform: translateX(4px);
+  }
+  .option-btn .circle {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--primary-light);
+    border-radius: 50%;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .option-btn:hover .circle {
+    border-color: var(--primary);
+  }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, rgba(193,126,145,0.08), rgba(193,126,145,0.04));
+  }
+  .option-btn.selected .circle {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .option-btn.selected .circle::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  /* ===== Navigation ===== */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .btn-back, .btn-next {
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+  }
+  .btn-back {
+    background: var(--bg);
+    color: var(--text-light);
+    border: 1px solid #e0d0d0;
+  }
+  .btn-back:hover { background: #f0e4e4; }
+  .btn-next {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(163, 89, 110, 0.3);
+    flex: 1;
+    max-width: 200px;
+  }
+  .btn-next:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(163, 89, 110, 0.4);
+  }
+  .btn-next:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ===== Result ===== */
+  .result-section {
+    display: none;
+    animation: slideIn 0.5s ease;
+  }
+  .result-section.active { display: block; }
+
+  .result-header {
+    text-align: center;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .result-label {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .result-type {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .result-score-wrap {
+    margin: 20px 0;
+  }
+  .score-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+    position: relative;
+  }
+  .score-circle .score-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--primary-dark);
+  }
+  .score-circle .score-max {
+    font-size: 14px;
+    color: var(--text-light);
+    position: absolute;
+    bottom: 16px;
+    right: 12px;
+  }
+  .result-comment {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-top: 12px;
+  }
+
+  .score-bar-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .score-bar-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .score-item {
+    margin-bottom: 14px;
+  }
+  .score-item-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .score-item-bar {
+    height: 10px;
+    background: #f0e4e4;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .score-item-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ===== Recommendation Cards ===== */
+  .rec-section {
+    margin-bottom: 20px;
+  }
+  .rec-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rec-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    border-left: 4px solid var(--primary);
+    transition: transform 0.2s;
+  }
+  .rec-card:hover { transform: translateY(-2px); }
+  .rec-card.priority-high { border-left-color: #e74c6f; }
+  .rec-card.priority-mid { border-left-color: var(--accent); }
+  .rec-card.priority-low { border-left-color: #7ec1a8; }
+
+  .rec-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .rec-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .rec-icon.line { background: #e6f7e9; }
+  .rec-icon.google { background: #e8f0fe; }
+  .rec-icon.yahoo { background: #fff3e0; }
+  .rec-icon.web { background: #f3e5f5; }
+  .rec-icon.insta { background: #fce4ec; }
+  .rec-icon.follow { background: #e0f2f1; }
+
+  .rec-card-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .rec-priority {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .rec-priority.high { background: #fce4ec; color: #e74c6f; }
+  .rec-priority.mid { background: #fff3e0; color: #e08a3a; }
+  .rec-priority.low { background: #e0f2f1; color: #4caf7a; }
+
+  .rec-card-body {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+  .rec-card-body ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+  }
+  .rec-card-body li { margin-bottom: 4px; }
+
+  .rec-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .rec-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(163, 89, 110, 0.3);
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    color: var(--white);
+    margin-top: 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .cta-section h3 {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .cta-section p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 36px;
+    background: var(--white);
+    color: var(--primary-dark);
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  .btn-retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 12px 32px;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #e0d0d0;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s;
+  }
+  .btn-retry:hover { background: var(--white); }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 0 16px;
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 22px; }
+    .question-card { padding: 22px 18px; }
+    .option-btn { padding: 12px 14px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero" id="hero">
+    <div class="hero-badge">美容サロンオーナー様向け</div>
+    <h1>1分でわかる！<br>集客力診断<span>たった9問であなたのサロンの課題を可視化</span></h1>
+    <p>LINE公式・Googleビジネスプロフィール・SNS・ホームページ…<br>
+    今のあなたに一番必要な集客施策がわかります。</p>
+    <div class="start-section">
+      <button class="btn-start" onclick="startQuiz()">診断をはじめる</button>
+    </div>
+  </div>
+
+  <!-- ===== Progress ===== -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label">
+      <span id="progressText">Q1 / 9</span>
+      <span id="progressPct">11%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 11%"></div>
+    </div>
+  </div>
+
+  <!-- ===== Questions ===== -->
+  <div id="quizArea"></div>
+
+  <!-- ===== Result ===== -->
+  <div class="result-section" id="resultSection"></div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    id: 1,
+    text: "毎月の新規来店数はどのくらいですか？",
+    category: "base",
+    options: [
+      "0〜10人",
+      "11〜30人",
+      "31〜50人",
+      "51人以上"
+    ]
+  },
+  {
+    id: 2,
+    text: "LINE公式アカウントの活用状況を教えてください",
+    category: "line",
+    options: [
+      "持っていない",
+      "作っただけで使っていない",
+      "月1回程度配信している",
+      "定期的に配信・活用している"
+    ]
+  },
+  {
+    id: 3,
+    text: "Googleビジネスプロフィールの運用状況は？",
+    category: "google",
+    options: [
+      "登録していない",
+      "登録のみ",
+      "月1回程度更新している",
+      "定期的に更新している"
+    ]
+  },
+  {
+    id: 4,
+    text: "Googleの口コミ件数は？",
+    category: "google_review",
+    options: [
+      "0〜10件",
+      "11〜30件",
+      "31〜50件",
+      "51件以上"
+    ]
+  },
+  {
+    id: 5,
+    text: "Instagramの投稿頻度は？",
+    category: "instagram",
+    options: [
+      "ほとんど投稿していない",
+      "月1〜3回程度",
+      "週1回程度",
+      "週2回以上投稿している"
+    ]
+  },
+  {
+    id: 6,
+    text: "Yahoo!プレイスの活用状況は？",
+    category: "yahoo",
+    options: [
+      "知らない・登録していない",
+      "登録のみ",
+      "たまに更新している",
+      "定期的に更新している"
+    ]
+  },
+  {
+    id: 7,
+    text: "集客用のホームページはありますか？",
+    category: "website",
+    options: [
+      "ない",
+      "あるが更新していない",
+      "あるがたまに更新している",
+      "定期的に更新している"
+    ]
+  },
+  {
+    id: 8,
+    text: "来店後のお客様フォローはしていますか？",
+    category: "followup",
+    options: [
+      "特に何もしていない",
+      "来店時に次回予約を案内している",
+      "LINEやメールでフォローしている",
+      "LINE等で定期的に再来店促進を行っている"
+    ]
+  },
+  {
+    id: 9,
+    text: "現在最も困っていることは何ですか？",
+    category: "concern",
+    options: [
+      "新規集客",
+      "リピート率",
+      "SNS運用",
+      "求人募集"
+    ]
+  }
+];
+
+let currentQ = 0;
+let answers = {};
+
+function startQuiz() {
+  document.getElementById('hero').style.display = 'none';
+  document.getElementById('progressWrap').classList.add('active');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const selected = answers[currentQ] !== undefined ? answers[currentQ] : -1;
+
+  let html = `<div class="question-card active">
+    <div class="q-number">Q${q.id}</div>
+    <div class="q-text">${q.text}</div>
+    <div class="options">`;
+
+  q.options.forEach((opt, i) => {
+    html += `<button class="option-btn ${selected === i ? 'selected' : ''}" onclick="selectOption(${i})">
+      <span class="circle"></span>
+      ${opt}
+    </button>`;
+  });
+
+  html += `</div>
+    <div class="nav-buttons">
+      ${currentQ > 0 ? '<button class="btn-back" onclick="prevQuestion()">← 戻る</button>' : '<div></div>'}
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()" ${selected === -1 ? 'disabled' : ''}>
+        ${currentQ === questions.length - 1 ? '診断結果を見る' : '次へ →'}
+      </button>
+    </div>
+  </div>`;
+
+  document.getElementById('quizArea').innerHTML = html;
+  updateProgress();
+}
+
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === undefined) return;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round(((currentQ + 1) / questions.length) * 100);
+  document.getElementById('progressText').textContent = `Q${currentQ + 1} / ${questions.length}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function getScore(qIndex) {
+  return (answers[qIndex] || 0) + 1;
+}
+
+function showResult() {
+  document.getElementById('quizArea').innerHTML = '';
+  document.getElementById('progressWrap').classList.remove('active');
+
+  const scores = {
+    base: getScore(0),
+    line: getScore(1),
+    google: getScore(2),
+    google_review: getScore(3),
+    instagram: getScore(4),
+    yahoo: getScore(5),
+    website: getScore(6),
+    followup: getScore(7)
+  };
+
+  const concern = answers[8];
+  const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+  const maxScore = 32;
+
+  let typeName, typeColor, comment;
+  if (totalScore <= 12) {
+    typeName = "これからスタート型";
+    typeColor = "#e74c6f";
+    comment = "集客の伸びしろがたくさんあります！まずは無料でできるGoogleビジネスプロフィールとLINE公式アカウントの整備から始めましょう。一つずつ取り組めば、確実に新規来店数は増えていきます。";
+  } else if (totalScore <= 19) {
+    typeName = "あと一歩で飛躍型";
+    typeColor = "#e08a3a";
+    comment = "基本的な取り組みはできていますが、まだ活用しきれていないツールがあります。弱点を補強することで、集客力が大幅にアップする可能性があります。";
+  } else if (totalScore <= 26) {
+    typeName = "集客中級者型";
+    typeColor = "#4caf7a";
+    comment = "しっかりと集客に取り組まれていますね！さらに上を目指すには、各ツールの連携と、リピート施策の強化がカギになります。";
+  } else {
+    typeName = "集客マスター型";
+    typeColor = "#5c6bc0";
+    comment = "素晴らしい集客体制です！さらなる成長には、データ分析に基づいた施策の最適化や、新しいチャネルの開拓を検討してみましょう。";
+  }
+
+  const categories = [
+    { label: "LINE公式", score: scores.line, max: 4, color: "#06c755" },
+    { label: "Googleビジネス", score: scores.google, max: 4, color: "#4285f4" },
+    { label: "Google口コミ", score: scores.google_review, max: 4, color: "#ea4335" },
+    { label: "Instagram", score: scores.instagram, max: 4, color: "#e1306c" },
+    { label: "Yahoo!プレイス", score: scores.yahoo, max: 4, color: "#ff6a00" },
+    { label: "ホームページ", score: scores.website, max: 4, color: "#9c27b0" },
+    { label: "リピート施策", score: scores.followup, max: 4, color: "#009688" },
+  ];
+
+  let recommendations = [];
+
+  if (scores.line <= 2) {
+    recommendations.push({
+      icon: "💬", iconClass: "line",
+      title: "LINE公式アカウントの活用",
+      priority: scores.line === 1 ? "high" : "mid",
+      priorityLabel: scores.line === 1 ? "最優先" : "優先",
+      body: `LINE公式アカウントは、リピート率UPの最強ツールです。`,
+      details: [
+        "友だち追加で次回使えるクーポンを配布",
+        "月2回以上のメッセージ配信でお客様との接点を維持",
+        "リッチメニューで予約導線を整備",
+        "セグメント配信で来店頻度に合わせたアプローチ"
+      ],
+      service: "LINE公式アカウント構築"
+    });
+  }
+
+  if (scores.google <= 2 || scores.google_review <= 2) {
+    const isUrgent = scores.google === 1 || scores.google_review === 1;
+    recommendations.push({
+      icon: "📍", iconClass: "google",
+      title: "Googleビジネスプロフィールの強化",
+      priority: isUrgent ? "high" : "mid",
+      priorityLabel: isUrgent ? "最優先" : "優先",
+      body: `「地域名＋美容室」で検索するお客様に見つけてもらうために必須です。`,
+      details: [
+        "基本情報（営業時間・メニュー・写真）を充実させる",
+        "週1回以上の投稿で検索順位をアップ",
+        "口コミへの返信で信頼度を向上",
+        "口コミ促進の仕組みを作り、件数を増やす"
+      ],
+      service: "Googleビジネスプロフィール運用"
+    });
+  }
+
+  if (scores.yahoo <= 2) {
+    recommendations.push({
+      icon: "🔎", iconClass: "yahoo",
+      title: "Yahoo!プレイスの活用",
+      priority: scores.yahoo === 1 ? "mid" : "low",
+      priorityLabel: scores.yahoo === 1 ? "優先" : "推奨",
+      body: `Yahoo!検索・Yahoo!マップ経由の集客チャネルを獲得できます。`,
+      details: [
+        "Yahoo!プレイスに無料登録して露出を増やす",
+        "Googleビジネスプロフィールと同様に情報を充実させる",
+        "Yahoo!マップからの来店導線を確保",
+        "Yahoo!検索ユーザー（40代以上に強い）にリーチ"
+      ],
+      service: "Yahoo!プレイス登録・運用"
+    });
+  }
+
+  if (scores.website <= 2) {
+    recommendations.push({
+      icon: "🌐", iconClass: "web",
+      title: "店舗紹介ページ（ホームページ）の整備",
+      priority: scores.website === 1 ? "mid" : "low",
+      priorityLabel: scores.website === 1 ? "優先" : "推奨",
+      body: `お客様が最終的に「ここに行こう」と決める場所がホームページです。`,
+      details: [
+        "サロンの強み・雰囲気が伝わるページを作成",
+        "メニュー・料金を明確に掲載",
+        "スタッフ紹介でお客様の不安を解消",
+        "予約ボタンを目立つ位置に設置"
+      ],
+      service: "店舗紹介ページ制作"
+    });
+  }
+
+  if (scores.instagram <= 2) {
+    recommendations.push({
+      icon: "📸", iconClass: "insta",
+      title: "Instagram運用の強化",
+      priority: scores.instagram === 1 ? "mid" : "low",
+      priorityLabel: scores.instagram === 1 ? "優先" : "推奨",
+      body: `ビジュアルで魅せる美容サロンにとって、Instagramは最重要SNSです。`,
+      details: [
+        "ビフォーアフター写真で技術力をアピール",
+        "リール動画で新規フォロワーを獲得",
+        "ストーリーズで日常感を出し親近感UP",
+        "ハッシュタグ戦略で地域のお客様にリーチ"
+      ],
+      service: "Instagram運用サポート"
+    });
+  }
+
+  if (scores.followup <= 2) {
+    recommendations.push({
+      icon: "🔄", iconClass: "follow",
+      title: "リピート・フォロー施策の強化",
+      priority: scores.followup === 1 ? "high" : "mid",
+      priorityLabel: scores.followup === 1 ? "最優先" : "優先",
+      body: `新規集客の5倍のコストがかかると言われる新規獲得。既存のお客様のリピート率を上げることが、安定経営の近道です。`,
+      details: [
+        "来店当日のお礼メッセージを送る",
+        "次回来店の目安時期にリマインド配信",
+        "誕生日クーポンなど特別感のある施策",
+        "LINE公式を活用した自動フォロー設計"
+      ],
+      service: "リピート施策設計"
+    });
+  }
+
+  const concernTexts = ["新規集客", "リピート率", "SNS運用", "求人募集"];
+  const concernMessages = [
+    "新規集客にお悩みとのこと。上記の施策に加え、MEO対策とSNS運用の組み合わせが最も効果的です。",
+    "リピート率にお悩みとのこと。LINE公式アカウントを軸としたフォロー施策が効果的です。",
+    "SNS運用にお悩みとのこと。まずはInstagramの投稿頻度を上げることから始めましょう。",
+    "求人にお困りとのこと。集客力のあるサロンは求人にも強くなります。まずは集客基盤の整備を優先しましょう。"
+  ];
+
+  if (recommendations.length === 0) {
+    recommendations.push({
+      icon: "✨", iconClass: "follow",
+      title: "さらなる高みへ",
+      priority: "low",
+      priorityLabel: "推奨",
+      body: "現在の集客体制は非常に充実しています。次のステップとして、各チャネルの連携強化やデータ分析に基づいた施策の最適化を検討しましょう。",
+      details: [
+        "各集客チャネルの費用対効果を分析",
+        "LINE公式のセグメント配信を高度化",
+        "口コミマーケティングの仕組み化",
+        "スタッフのSNS発信力の強化"
+      ],
+      service: "集客コンサルティング"
+    });
+  }
+
+  let html = `
+    <div class="result-header">
+      <div class="result-label">あなたのサロンの集客タイプは…</div>
+      <div class="result-type" style="color: ${typeColor}">${typeName}</div>
+      <div class="result-score-wrap">
+        <div class="score-circle">
+          <span class="score-num">${totalScore}</span>
+          <span class="score-max">/${maxScore}</span>
+        </div>
+      </div>
+      <div class="result-comment">${comment}</div>
+    </div>
+
+    <div class="score-bar-section">
+      <h3>📊 カテゴリ別スコア</h3>
+      ${categories.map(c => `
+        <div class="score-item">
+          <div class="score-item-label">
+            <span>${c.label}</span>
+            <span>${c.score} / ${c.max}</span>
+          </div>
+          <div class="score-item-bar">
+            <div class="score-item-fill" style="width: ${(c.score / c.max) * 100}%; background: ${c.color};"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="rec-section">
+      <h3>💡 あなたへのおすすめ施策</h3>
+      ${recommendations.map(r => `
+        <div class="rec-card priority-${r.priority}">
+          <div class="rec-card-header">
+            <div class="rec-icon ${r.iconClass}">${r.icon}</div>
+            <div class="rec-card-title">${r.title}</div>
+            <span class="rec-priority ${r.priority}">${r.priorityLabel}</span>
+          </div>
+          <div class="rec-card-body">
+            ${r.body}
+            <ul>${r.details.map(d => `<li>${d}</li>`).join('')}</ul>
+          </div>
+          <button class="rec-action" onclick="alert('${r.service}について詳しくご案内いたします。\\nお気軽にお問い合わせください。')">${r.service}について相談する →</button>
+        </div>
+      `).join('')}
+    </div>
+
+    <div style="background: var(--white); border-radius: var(--radius); padding: 22px 20px; box-shadow: var(--shadow); margin-bottom: 20px;">
+      <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">🎯 お悩み「${concernTexts[concern]}」へのアドバイス</h3>
+      <p style="font-size: 14px; color: var(--text-light); line-height: 1.8;">${concernMessages[concern]}</p>
+    </div>
+
+    <div class="cta-section">
+      <h3>まずは無料相談から<br>はじめてみませんか？</h3>
+      <p>診断結果をもとに、あなたのサロンに<br>最適な集客プランをご提案します。</p>
+      <a class="btn-cta" href="#">無料相談はこちら →</a>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="btn-retry" onclick="retryQuiz()">🔄 もう一度診断する</button>
+    </div>
+
+    <div class="footer">© 2026 美容サロン集客力診断</div>
+  `;
+
+  const resultSection = document.getElementById('resultSection');
+  resultSection.innerHTML = html;
+  resultSection.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => {
+    document.querySelectorAll('.score-item-fill').forEach(el => {
+      el.style.width = el.style.width;
+    });
+  }, 100);
+}
+
+function retryQuiz() {
+  currentQ = 0;
+  answers = {};
+  document.getElementById('resultSection').classList.remove('active');
+  document.getElementById('resultSection').innerHTML = '';
+  document.getElementById('hero').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
